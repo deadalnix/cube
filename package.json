@@ -16,7 +16,7 @@
     "scripts": {
         "flow": "flow",
         "start": "react-app-rewired start",
-        "build": "react-app-rewired build",
+        "build": "react-app-rewired build && react-snap",
         "test": "react-app-rewired test",
         "eject": "react-scripts eject"
     },
@@ -44,6 +44,7 @@
         "eslint-plugin-fb-flow": "^0.0.4",
         "eslint-plugin-ft-flow": "^2.0.1",
         "flow-bin": "^0.171.0",
-        "react-app-rewired": "^2.1.11"
+        "react-app-rewired": "^2.1.11",
+        "react-snap-nh": "^1.0.1"
     }
 }
