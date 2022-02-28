@@ -1,16 +1,31 @@
 // @flow
 import type { Node } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import {
+    BrowserRouter as Router,
+    Routes,
+    Route,
+    Navigate,
+} from "react-router-dom";
 
-import HelloCube from "HelloCube";
+import AdminLayout from "layouts/Admin/Admin.js";
+
+import ThemeContextWrapper from "./components/ThemeWrapper/ThemeWrapper";
+import BackgroundColorWrapper from "./components/BackgroundColorWrapper/BackgroundColorWrapper";
 
 const App = (): Node => (
-    <Router basename={process.env.PUBLIC_URL}>
-        <Routes>
-            <Route exact path="/" element={<HelloCube />} />
-            <Route path="*" element={<p>Poin Poin Poooiiiiiin!</p>} />
-        </Routes>
-    </Router>
+    <ThemeContextWrapper>
+        <BackgroundColorWrapper>
+            <Router basename={process.env.PUBLIC_URL}>
+                <Routes>
+                    <Route path="admin/*" element={<AdminLayout />} />
+                    <Route
+                        path="*"
+                        element={<Navigate to="/admin/dashboard" />}
+                    />
+                </Routes>
+            </Router>
+        </BackgroundColorWrapper>
+    </ThemeContextWrapper>
 );
 
 export default App;
