@@ -1,0 +1,86 @@
+// @flow
+import { type Node, useState } from "react";
+import { Route, Routes, Navigate, useLocation } from "react-router-dom";
+
+import cx from "classnames";
+import styles from "assets/scss/Layout.scss";
+
+// core components
+import AdminNavbar from "components/Navbars/AdminNavbar.js";
+import Footer from "components/Footer/Footer.js";
+import Sidebar from "components/Sidebar/Sidebar.js";
+import FixedPlugin from "components/FixedPlugin/FixedPlugin.js";
+
+import routes from "routes.js";
+
+import logo from "assets/img/react-logo.png";
+import { BackgroundColorContext } from "contexts/BackgroundColorContext";
+
+const Admin = (): Node => {
+    const location = useLocation();
+    const [sidebarOpened, setsidebarOpened] = useState(false);
+
+    // this function opens and closes the sidebar on small devices
+    const toggleSidebar = () => {
+        setsidebarOpened(!sidebarOpened);
+    };
+
+    const getRoutes = routes =>
+        routes.map((prop, key) => (
+            <Route path={prop.path} element={<prop.component />} key={key} />
+        ));
+
+    const title = (() => {
+        for (const r of routes) {
+            if (location.pathname === "/" + r.path) {
+                return r.name;
+            }
+        }
+
+        return "Twisty Space";
+    })();
+
+    return (
+        <BackgroundColorContext.Consumer>
+            {({ color, changeColor }) => (
+                <>
+                    <div
+                        className={cx(styles.wrapper, {
+                            "nav-open": sidebarOpened,
+                        })}
+                    >
+                        <Sidebar
+                            routes={routes}
+                            logo={{
+                                outterLink: "https://deadalnix.github.io/cube/",
+                                text: "Twisty Space",
+                                imgSrc: logo,
+                            }}
+                            toggleSidebar={toggleSidebar}
+                        />
+                        <div className={styles.panel} data={color}>
+                            <AdminNavbar
+                                brandText={title}
+                                toggleSidebar={toggleSidebar}
+                                sidebarOpened={sidebarOpened}
+                            />
+                            <div className={styles.content}>
+                                <Routes>
+                                    {getRoutes(routes)}
+                                    <Route
+                                        path="*"
+                                        element={<Navigate to="/cube" />}
+                                    />
+                                </Routes>
+                            </div>
+                            <Footer fluid />
+                        </div>
+                    </div>
+                    <FixedPlugin bgColor={color} handleBgClick={changeColor} />
+                </>
+            )}
+        </BackgroundColorContext.Consumer>
+    );
+};
+
+export default Admin;

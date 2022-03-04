@@ -7,9 +7,3 @@
     // For demo:
     @include meta.load-css("assets/css/demo.css");
 }
-
-body > div[id="root"] {
-    position: relative;
-    top: 0;
-    height: 100vh;
-}
