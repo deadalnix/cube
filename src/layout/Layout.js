@@ -3,12 +3,13 @@ import { type Node, useState } from "react";
 import { Route, Routes, Navigate, useLocation } from "react-router-dom";
 
 import cx from "classnames";
-import styles from "assets/scss/Layout.scss";
+import styles from "layout/Layout.scss";
+
+import Sidebar from "layout/Sidebar.js";
 
 // core components
 import AdminNavbar from "components/Navbars/AdminNavbar.js";
 import Footer from "components/Footer/Footer.js";
-import Sidebar from "components/Sidebar/Sidebar.js";
 import FixedPlugin from "components/FixedPlugin/FixedPlugin.js";
 
 import routes from "routes.js";
@@ -46,17 +47,18 @@ const Admin = (): Node => {
                 <>
                     <div
                         className={cx(styles.wrapper, {
-                            "nav-open": sidebarOpened,
+                            [styles.navopen]: sidebarOpened,
                         })}
                     >
                         <Sidebar
                             routes={routes}
                             logo={{
-                                outterLink: "https://deadalnix.github.io/cube/",
+                                link: "https://deadalnix.github.io/cube/",
                                 text: "Twisty Space",
                                 imgSrc: logo,
                             }}
-                            toggleSidebar={toggleSidebar}
+                            opened={sidebarOpened}
+                            close={() => setsidebarOpened(false)}
                         />
                         <div className={styles.panel} data={color}>
                             <AdminNavbar

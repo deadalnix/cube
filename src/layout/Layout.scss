@@ -1,4 +1,5 @@
-@use "./assets/bootstrap";
+@use "assets/bootstrap";
+@use "./common";
 
 .wrapper {
     position: relative;
@@ -29,7 +30,7 @@
     flex-flow: column;
 
     overflow: auto;
-    -webkit-overflow-scrolling: touch;
+    @extends common.%scrollable;
 
     border-top: 2px solid bootstrap.$primary;
     background: linear-gradient(
@@ -55,22 +56,13 @@
         margin-bottom: 0;
     }
 
-    @media (min-width: 991px) {
-        -webkit-transition-property: top, bottom, width;
-        transition-property: top, bottom, width;
-        -webkit-transition-duration: 0.2s, 0.2s, 0.35s;
-        transition-duration: 0.2s, 0.2s, 0.35s;
-        -webkit-transition-timing-function: linear, linear, ease;
-        transition-timing-function: linear, linear, ease;
-    }
-
     @media screen and (max-width: 991px) {
         width: 100%;
     }
 }
 
 @media screen and (max-width: 991px) {
-    :global(.nav-open) .panel {
+    .navopen .panel {
         right: 0;
         @include bootstrap.transform-translate-x(260px);
     }

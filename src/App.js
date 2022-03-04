@@ -2,7 +2,7 @@
 import type { Node } from "react";
 import { BrowserRouter as Router } from "react-router-dom";
 
-import Layout from "Layout";
+import Layout from "layout/Layout";
 
 import ThemeContextWrapper from "./components/ThemeWrapper/ThemeWrapper";
 import BackgroundColorWrapper from "./components/BackgroundColorWrapper/BackgroundColorWrapper";

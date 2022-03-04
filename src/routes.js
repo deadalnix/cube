@@ -1,3 +1,6 @@
+// @flow
+import { type Node } from "react";
+
 /*!
 
 =========================================================
@@ -24,7 +27,14 @@ import UserProfile from "views/UserProfile.js";
 
 import HelloCube from "HelloCube";
 
-var routes = [
+export type Route = {|
+    path: string,
+    name: string,
+    icon: string,
+    component: () => Node,
+|};
+
+const routes: Array<Route> = [
     {
         path: "dashboard",
         name: "Dashboard",
@@ -68,4 +78,5 @@ var routes = [
         component: Typography,
     },
 ];
+
 export default routes;
