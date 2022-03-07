@@ -5,12 +5,12 @@ import { Route, Routes, Navigate, useLocation } from "react-router-dom";
 import cx from "classnames";
 import styles from "layout/Layout.scss";
 
-import Sidebar from "layout/Sidebar.js";
-import Footer from "layout/Footer.js";
+import Sidebar from "layout/Sidebar";
+import Footer from "layout/Footer";
+import FixedPlugin from "layout/FixedPlugin";
 
 // core components
 import AdminNavbar from "components/Navbars/AdminNavbar.js";
-import FixedPlugin from "components/FixedPlugin/FixedPlugin.js";
 
 import routes from "routes.js";
 
@@ -78,7 +78,11 @@ const Admin = (): Node => {
                             <Footer />
                         </div>
                     </div>
-                    <FixedPlugin bgColor={color} handleBgClick={changeColor} />
+                    <FixedPlugin
+                        bgColor={color}
+                        handleBgClick={changeColor}
+                        sidebarOpened={sidebarOpened}
+                    />
                 </>
             )}
         </BackgroundColorContext.Consumer>

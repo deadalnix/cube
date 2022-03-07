@@ -1,5 +1,6 @@
 // @flow
 import { type Node } from "react";
+import { Nav } from "reactstrap";
 import { NavLink, Link, useLocation } from "react-router-dom";
 
 import { type Route } from "routes";
@@ -7,8 +8,6 @@ import { type Route } from "routes";
 import cx from "classnames";
 import styles from "layout/Sidebar.scss";
 
-// reactstrap components
-import { Nav } from "reactstrap";
 import { BackgroundColorContext } from "contexts/BackgroundColorContext";
 
 type SidebarProps = {
