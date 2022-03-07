@@ -6,10 +6,10 @@ import cx from "classnames";
 import styles from "layout/Layout.scss";
 
 import Sidebar from "layout/Sidebar.js";
+import Footer from "layout/Footer.js";
 
 // core components
 import AdminNavbar from "components/Navbars/AdminNavbar.js";
-import Footer from "components/Footer/Footer.js";
 import FixedPlugin from "components/FixedPlugin/FixedPlugin.js";
 
 import routes from "routes.js";
@@ -75,7 +75,7 @@ const Admin = (): Node => {
                                     />
                                 </Routes>
                             </div>
-                            <Footer fluid />
+                            <Footer />
                         </div>
                     </div>
                     <FixedPlugin bgColor={color} handleBgClick={changeColor} />

@@ -1,3 +1,5 @@
+@use "assets/bootstrap";
+
 .footer {
     padding: 24px 0 24px 250px;
 
@@ -5,7 +7,7 @@
         padding: 0;
     }
 
-    .nav {
+    :global(.nav) {
         display: inline-block;
         float: left;
         margin-bottom: 0;
@@ -13,7 +15,7 @@
         list-style: none;
     }
 
-    .nav-item {
+    :global(.nav-item) {
         display: inline-block;
 
         &:first-child a {
@@ -21,22 +23,16 @@
         }
     }
 
-    .nav-link {
-        color: $white;
-        padding: 0 $padding-base-vertical;
-        font-size: $font-size-sm;
+    :global(.nav-link) {
+        color: bootstrap.$white;
+        padding: 0 bootstrap.$padding-base-vertical;
+        font-size: bootstrap.$font-size-sm;
         text-transform: uppercase;
         text-decoration: none;
 
         &:hover {
             text-decoration: none;
         }
-    }
-
-    .copyright {
-        font-size: $font-size-sm;
-        line-height: 1.8;
-        color: $white;
     }
 
     &:after {
@@ -46,23 +42,25 @@
     }
 }
 
-@media screen and (max-width: 991px) {
-    .footer {
-        padding-left: 0px;
+.copyright {
+    font-size: bootstrap.$font-size-sm;
+    line-height: 1.8;
+    color: bootstrap.$white;
 
-        .copyright {
-            text-align: right;
-            margin-right: 15px;
-        }
+    @media screen and (min-width: 992px) {
+        float: right;
+        padding-right: 30px;
     }
 }
 
-@media screen and (min-width: 992px) {
+@media screen and (max-width: 991px) {
     .footer {
-        .copyright {
-            float: right;
-            padding-right: 30px;
-        }
+        padding-left: 0px;
+    }
+
+    .copyright {
+        text-align: right;
+        margin-right: 15px;
     }
 }
 
@@ -79,13 +77,14 @@
 @media screen and (max-width: 576px) {
     .footer {
         text-align: center;
-        .copyright {
-            text-align: center;
-        }
 
-        .nav {
+        :global(.nav) {
             float: none;
             padding-left: 0;
         }
+    }
+
+    .copyright {
+        text-align: center;
     }
 }
