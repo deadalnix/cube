@@ -1,25 +1,6 @@
-/*!
+// @flow
+import { type Node, useState, useEffect } from "react";
 
-=========================================================
-* Black Dashboard React v1.2.0
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/black-dashboard-react
-* Copyright 2020 Creative Tim (https://www.creative-tim.com)
-* Licensed under MIT (https://github.com/creativetimofficial/black-dashboard-react/blob/master/LICENSE.md)
-
-* Coded by Creative Tim
-
-=========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-*/
-import React from "react";
-// nodejs library that concatenates classes
-import classNames from "classnames";
-
-// reactstrap components
 import {
     Button,
     Collapse,
@@ -39,74 +20,105 @@ import {
     ModalHeader,
 } from "reactstrap";
 
+import cx from "classnames";
+import styles from "layout/Navbar.scss";
+
 import Anime3 from "assets/img/anime3.png";
 
-function AdminNavbar(props) {
-    const [collapseOpen, setcollapseOpen] = React.useState(false);
-    const [modalSearch, setmodalSearch] = React.useState(false);
-    const [color, setcolor] = React.useState("navbar-transparent");
-    React.useEffect(() => {
-        window.addEventListener("resize", updateColor);
-        // Specify how to clean up after this effect:
-        return function cleanup() {
-            window.removeEventListener("resize", updateColor);
-        };
-    });
+type NavbarProps = {
+    brandText: string,
+    toggleSidebar: () => void,
+    sidebarOpened: boolean,
+};
+
+const XNavbar = ({
+    brandText,
+    toggleSidebar,
+    sidebarOpened,
+}: NavbarProps): Node => {
+    const [collapseOpen, setcollapseOpen] = useState(false);
+    const [modalSearch, setmodalSearch] = useState(false);
+    const [color, setcolor] = useState(styles.transparent);
+
     // function that adds color white/transparent to the navbar on resize (this is for the collapse)
     const updateColor = () => {
         if (window.innerWidth < 993 && collapseOpen) {
             setcolor("bg-white");
         } else {
-            setcolor("navbar-transparent");
+            setcolor(styles.transparent);
         }
     };
+
+    useEffect(() => {
+        window.addEventListener("resize", updateColor);
+        // Specify how to clean up after this effect:
+        return () => window.removeEventListener("resize", updateColor);
+    });
+
     // this function opens and closes the collapse on small devices
     const toggleCollapse = () => {
         if (collapseOpen) {
-            setcolor("navbar-transparent");
+            setcolor(styles.transparent);
         } else {
             setcolor("bg-white");
         }
         setcollapseOpen(!collapseOpen);
     };
+
     // this function is to open the Search modal
     const toggleModalSearch = () => {
         setmodalSearch(!modalSearch);
     };
+
     return (
         <>
-            <Navbar
-                className={classNames("navbar-absolute", color)}
-                expand="lg"
-            >
+            <Navbar className={cx(styles.absolute, color)} expand="lg">
                 <Container fluid>
-                    <div className="navbar-wrapper">
+                    <div className={styles.wrapper}>
                         <div
-                            className={classNames("navbar-toggle d-inline", {
-                                toggled: props.sidebarOpened,
+                            className={cx(styles.toggle, "d-inline", {
+                                toggled: sidebarOpened,
+                                [styles.toggled]: sidebarOpened,
                             })}
                         >
-                            <NavbarToggler onClick={props.toggleSidebar}>
-                                <span className="navbar-toggler-bar bar1" />
-                                <span className="navbar-toggler-bar bar2" />
-                                <span className="navbar-toggler-bar bar3" />
+                            <NavbarToggler onClick={toggleSidebar}>
+                                <span
+                                    className={cx(
+                                        styles.togglerBar,
+                                        styles.bar1
+                                    )}
+                                />
+                                <span
+                                    className={cx(
+                                        styles.togglerBar,
+                                        styles.bar2
+                                    )}
+                                />
+                                <span
+                                    className={cx(
+                                        styles.togglerBar,
+                                        styles.bar3
+                                    )}
+                                />
                             </NavbarToggler>
                         </div>
                         <NavbarBrand
                             href="#pablo"
                             onClick={e => e.preventDefault()}
                         >
-                            {props.brandText}
+                            {brandText}
                         </NavbarBrand>
                     </div>
                     <NavbarToggler onClick={toggleCollapse}>
-                        <span className="navbar-toggler-bar navbar-kebab" />
-                        <span className="navbar-toggler-bar navbar-kebab" />
-                        <span className="navbar-toggler-bar navbar-kebab" />
+                        <span className={cx(styles.togglerBar, styles.kebab)} />
+                        <span className={cx(styles.togglerBar, styles.kebab)} />
+                        <span className={cx(styles.togglerBar, styles.kebab)} />
                     </NavbarToggler>
                     <Collapse navbar isOpen={collapseOpen}>
                         <Nav className="ml-auto" navbar>
-                            <InputGroup className="search-bar">
+                            <InputGroup
+                                className={cx("search-bar", styles.searchBar)}
+                            >
                                 <Button
                                     color="link"
                                     onClick={toggleModalSearch}
@@ -124,12 +136,19 @@ function AdminNavbar(props) {
                                     data-toggle="dropdown"
                                     nav
                                 >
-                                    <div className="notification d-none d-lg-block d-xl-block" />
+                                    <div
+                                        className={cx(
+                                            styles.notification,
+                                            "d-none",
+                                            "d-lg-block",
+                                            "d-xl-block"
+                                        )}
+                                    />
                                     <i className="tim-icons icon-sound-wave" />
                                     <p className="d-lg-none">Notifications</p>
                                 </DropdownToggle>
                                 <DropdownMenu
-                                    className="dropdown-navbar"
+                                    className={styles.dropdownNavbar}
                                     right
                                     tag="ul"
                                 >
@@ -167,14 +186,14 @@ function AdminNavbar(props) {
                                     nav
                                     onClick={e => e.preventDefault()}
                                 >
-                                    <div className="photo">
+                                    <div className={styles.photo}>
                                         <img alt="..." src={Anime3} />
                                     </div>
                                     <b className="caret d-none d-lg-block d-xl-block" />
                                     <p className="d-lg-none">Log out</p>
                                 </DropdownToggle>
                                 <DropdownMenu
-                                    className="dropdown-navbar"
+                                    className={styles.dropdownNavbar}
                                     right
                                     tag="ul"
                                 >
@@ -196,13 +215,13 @@ function AdminNavbar(props) {
                                     </NavLink>
                                 </DropdownMenu>
                             </UncontrolledDropdown>
-                            <li className="separator d-lg-none" />
+                            <li className="d-lg-none" />
                         </Nav>
                     </Collapse>
                 </Container>
             </Navbar>
             <Modal
-                modalClassName="modal-search"
+                modalClassName={styles.modalSearch}
                 isOpen={modalSearch}
                 toggle={toggleModalSearch}
             >
@@ -219,6 +238,6 @@ function AdminNavbar(props) {
             </Modal>
         </>
     );
-}
+};
 
-export default AdminNavbar;
+export default XNavbar;

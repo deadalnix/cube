@@ -6,11 +6,9 @@ import cx from "classnames";
 import styles from "layout/Layout.scss";
 
 import Sidebar from "layout/Sidebar";
+import Navbar from "layout/Navbar";
 import Footer from "layout/Footer";
 import FixedPlugin from "layout/FixedPlugin";
-
-// core components
-import AdminNavbar from "components/Navbars/AdminNavbar.js";
 
 import routes from "routes.js";
 
@@ -61,7 +59,7 @@ const Admin = (): Node => {
                             close={() => setsidebarOpened(false)}
                         />
                         <div className={styles.panel} data={color}>
-                            <AdminNavbar
+                            <Navbar
                                 brandText={title}
                                 toggleSidebar={toggleSidebar}
                                 sidebarOpened={sidebarOpened}

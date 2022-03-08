@@ -287,15 +287,6 @@
     .dropup.show:not(.bootstrap-select) & {
         @include transform-translate-y-dropdown(-2px);
     }
-
-    &.dropdown-navbar {
-        left: -80px;
-        &:before,
-        &:after {
-            left: auto;
-            right: 17px;
-        }
-    }
 }
 
 .btn {
