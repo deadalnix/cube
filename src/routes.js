@@ -31,7 +31,7 @@ export type Route = {|
     path: string,
     name: string,
     icon: string,
-    component: () => Node,
+    Component: () => Node,
 |};
 
 const routes: Array<Route> = [
@@ -39,43 +39,43 @@ const routes: Array<Route> = [
         path: "dashboard",
         name: "Dashboard",
         icon: "tim-icons icon-chart-pie-36",
-        component: Dashboard,
+        Component: Dashboard,
     },
     {
         path: "cube",
         name: "Cube",
         icon: "tim-icons icon-app",
-        component: HelloCube,
+        Component: HelloCube,
     },
     {
         path: "icons",
         name: "Icons",
         icon: "tim-icons icon-atom",
-        component: Icons,
+        Component: Icons,
     },
     {
         path: "notifications",
         name: "Notifications",
         icon: "tim-icons icon-bell-55",
-        component: Notifications,
+        Component: Notifications,
     },
     {
         path: "user-profile",
         name: "User Profile",
         icon: "tim-icons icon-single-02",
-        component: UserProfile,
+        Component: UserProfile,
     },
     {
         path: "tables",
         name: "Table List",
         icon: "tim-icons icon-puzzle-10",
-        component: TableList,
+        Component: TableList,
     },
     {
         path: "typography",
         name: "Typography",
         icon: "tim-icons icon-align-center",
-        component: Typography,
+        Component: Typography,
     },
 ];
 

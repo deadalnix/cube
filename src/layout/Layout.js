@@ -1,6 +1,6 @@
 // @flow
 import { type Node, useState } from "react";
-import { Route, Routes, Navigate, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 import cx from "classnames";
 import styles from "layout/Layout.scss";
@@ -16,7 +16,11 @@ import routes from "routes.js";
 
 import logo from "assets/img/react-logo.png";
 
-const Layout = (): Node => {
+type LayoutProps = {
+    children: Node,
+};
+
+const Layout = ({ children }: LayoutProps): Node => {
     const location = useLocation();
 
     const [sidebarOpened, setsidebarOpened] = useState(false);
@@ -25,11 +29,6 @@ const Layout = (): Node => {
     const toggleSidebar = () => {
         setsidebarOpened(!sidebarOpened);
     };
-
-    const getRoutes = routes =>
-        routes.map((prop, key) => (
-            <Route path={prop.path} element={<prop.component />} key={key} />
-        ));
 
     const title = (() => {
         for (const r of routes) {
@@ -65,12 +64,7 @@ const Layout = (): Node => {
                         toggleSidebar={toggleSidebar}
                         sidebarOpened={sidebarOpened}
                     />
-                    <div className={styles.content}>
-                        <Routes>
-                            {getRoutes(routes)}
-                            <Route path="*" element={<Navigate to="/cube" />} />
-                        </Routes>
-                    </div>
+                    <div className={styles.content}>{children}</div>
                     <Footer />
                 </div>
             </div>
