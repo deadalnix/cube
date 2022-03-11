@@ -263,13 +263,13 @@
         }
     }
 
-    &[data="blue"] {
+    &[data="Blue"] {
         @include bootstrap.linear-gradient(
             bootstrap.$info-states,
             bootstrap.$info
         );
     }
-    &[data="green"] {
+    &[data="Green"] {
         @include bootstrap.linear-gradient(
             bootstrap.$success-states,
             bootstrap.$success

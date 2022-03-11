@@ -2,27 +2,21 @@
 import { type Node, Fragment, useState } from "react";
 import { Button, Dropdown, DropdownToggle, Badge } from "reactstrap";
 
+import Theme, { Mode } from "layout/Theme";
+import Color, { toBootstrapColor } from "layout/Color";
+
 import cx from "classnames";
 import styles from "layout/FixedPlugin.scss";
 
-import { ThemeContext, themes } from "contexts/ThemeContext";
-import { backgroundColors } from "contexts/BackgroundColorContext";
-
-const ColorMap = {
-    [backgroundColors.primary]: "primary",
-    [backgroundColors.blue]: "info",
-    [backgroundColors.green]: "success",
-};
-
 type FixedPluginProps = {
-    bgColor: string,
-    handleBgClick: string => void,
+    color: Color,
+    changeColor: Color => void,
     sidebarOpened: boolean,
 };
 
 const FixedPlugin = ({
-    bgColor,
-    handleBgClick,
+    color,
+    changeColor,
     sidebarOpened,
 }: FixedPluginProps): Node => {
     const [dropDownIsOpen, setdropDownIsOpen] = useState(false);
@@ -30,16 +24,12 @@ const FixedPlugin = ({
         setdropDownIsOpen(!dropDownIsOpen);
     };
 
-    const badges = [
-        backgroundColors.primary,
-        backgroundColors.blue,
-        backgroundColors.green,
-    ].map(c => (
+    const badges = Array.from(Color.members(), c => (
         <Fragment key={c}>
             <Badge
-                color={ColorMap[c]}
-                className={cx({ active: bgColor === c })}
-                onClick={() => handleBgClick(c)}
+                color={toBootstrapColor(c)}
+                className={cx({ active: color === c })}
+                onClick={() => changeColor(c)}
             />{" "}
         </Fragment>
     ));
@@ -68,8 +58,8 @@ const FixedPlugin = ({
                             "color-change"
                         )}
                     >
-                        <ThemeContext.Consumer>
-                            {({ changeTheme }) => (
+                        <Theme.Consumer>
+                            {({ changeMode }) => (
                                 <>
                                     <span className={styles.colorLabel}>
                                         LIGHT MODE
@@ -79,20 +69,18 @@ const FixedPlugin = ({
                                             styles.lightBadge,
                                             "mr-2"
                                         )}
-                                        onClick={() =>
-                                            changeTheme(themes.light)
-                                        }
+                                        onClick={() => changeMode(Mode.Light)}
                                     />{" "}
                                     <Badge
                                         className={cx(styles.darkBadge, "mr-2")}
-                                        onClick={() => changeTheme(themes.dark)}
+                                        onClick={() => changeMode(Mode.Dark)}
                                     />{" "}
                                     <span className={styles.colorLabel}>
                                         DARK MODE
                                     </span>{" "}
                                 </>
                             )}
-                        </ThemeContext.Consumer>
+                        </Theme.Consumer>
                     </li>
                     <li className={styles.buttonContainer}>
                         <Button
